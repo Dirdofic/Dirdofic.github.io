@@ -374,13 +374,11 @@ function shuffleArray(array) {
   return array;
 }
 
-// Загрузка рекорда из памяти браузера
 function loadBestStreak(topicKey) {
   const saved = localStorage.getItem(`best_streak_${topicKey}`);
   return saved ? parseInt(saved, 10) : 0;
 }
 
-// Сохранение рекорда
 function saveBestStreak(topicKey, value) {
   localStorage.setItem(`best_streak_${topicKey}`, value.toString());
 }
@@ -393,7 +391,6 @@ function initTopics() {
     const btn = document.createElement('button');
     btn.className = 'topic-btn';
     const record = loadBestStreak(key);
-    // Показываем рекорд прямо на кнопке темы
     btn.textContent = `${database[key].name} ${record > 0 ? `(🔥${record})` : ''}`;
     btn.onclick = () => selectTopic(key);
     topicsDiv.appendChild(btn);
@@ -425,7 +422,6 @@ function loadTask() {
   const task = taskQueue[0];
   document.getElementById('questionText').textContent = task.question;
 
-  // Обновляем отображение страйка над заданием
   const streakDisplay = document.getElementById('streak-display');
   if (streakDisplay) {
     streakDisplay.textContent = `Текущий страйк: ${streak} | Рекорд темы: ${bestStreak}`;
@@ -522,7 +518,6 @@ function checkAnswer() {
     isCorrect = selectedVowelIndex === task.correct;
   }
 
-  // Показываем результат прямо в task-screen
   const inlineResult = document.getElementById('inlineResult');
   inlineResult.className = isCorrect ? 'correct' : 'incorrect';
   inlineResult.classList.remove('hidden');
@@ -545,14 +540,13 @@ function checkAnswer() {
     inlineResult.innerHTML = `✗ Ошибка! Страйк сброшен. Правильный ответ: ${correctDisplay}`;
   }
 
-  // Блокируем ввод и кнопку проверки
   document.getElementById('checkBtn').classList.add('hidden');
   document.getElementById('nextBtn').classList.remove('hidden');
 
   const inp = document.getElementById('answerInput');
   if (inp) {
-    inp.disabled = true; // НЕ readonly, чтобы не слетал фокус на iOS
-    inp.focus();         // возвращаем фокус
+    inp.disabled = true;
+    inp.focus();
   }
 }
 
@@ -566,14 +560,12 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter') return;
   e.preventDefault();
 
-  // Если открыт экран результата - жмём "Дальше"
   const nextBtn = document.getElementById('nextBtn');
   if (!nextBtn.classList.contains('hidden')) {
     nextTask();
     return;
   }
 
-  // Иначе проверяем ответ
   const checkBtn = document.getElementById('checkBtn');
   if (!checkBtn.disabled && !checkBtn.classList.contains('hidden')) {
     checkAnswer();
