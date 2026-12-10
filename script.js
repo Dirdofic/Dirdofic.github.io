@@ -64,11 +64,16 @@ function updateProgress() {
 //ranks
 
 const RANKS = [
-  { name: 'Bronze', icon: '🥉', min: 0, mult: 1, floor: 0 },
-  { name: 'Silver', icon: '🥈', min: 200, mult: 1.5, floor: 180 },
-  { name: 'Gold', icon: '🥇', min: 500, mult: 2, floor: 470 },
-  { name: 'Platinum', icon: '💎', min: 1000, mult: 2.5, floor: 960 },
-  { name: 'Diamond', icon: '🔥', min: 2000, mult: 3, floor: 1950 }
+  { name: 'Wood', icon: '🪵', min: 0, mult: 1, floor: 0 },
+  { name: 'Bronze', icon: '🥉', min: 200, mult: 1.2, floor: 180 },
+  { name: 'Silver', icon: '🥈', min: 500, mult: 1.5, floor: 470 },
+  { name: 'Gold', icon: '🥇', min: 1000, mult: 2, floor: 960 },
+  { name: 'Platinum', icon: '💎', min: 2000, mult: 2.5, floor: 1950 },
+  { name: 'Diamond', icon: '💠', min: 3500, mult: 3, floor: 3440 },
+  { name: 'Master', icon: '👑', min: 5500, mult: 3.5, floor: 5430 },
+  { name: 'Grandmaster', icon: '🏆', min: 8000, mult: 4, floor: 7920 },
+  { name: 'Challenger', icon: '⚡', min: 12000, mult: 5, floor: 11900 },
+  { name: 'Legend', icon: '🌟', min: 20000, mult: 6, floor: 19900 }
 ];
 
 function getRank(elo) {
@@ -790,38 +795,17 @@ function checkAnswer() {
     setTimeout(() => {
       const overlay = document.createElement('div');
       overlay.className = 'rank-up-overlay';
-
-      let sparksHTML = '';
-      for (let i = 0; i < 30; i++) {
-        const angle = (Math.PI * 2 * i) / 30;
-        const dist = 100 + Math.random() * 150;
-        const sx = Math.cos(angle) * dist;
-        const sy = Math.sin(angle) * dist;
-        const dur = 0.6 + Math.random() * 0.8;
-        sparksHTML += `<div class="rank-up-spark" style="--sx:${sx}px;--sy:${sy}px;--dur:${dur}s;animation-delay:${0.3 + Math.random() * 0.3}s"></div>`;
-      }
-
       overlay.innerHTML = `
         <div class="rank-up-card">
-          <div class="rank-up-rays"></div>
-          <div class="rank-up-particles">${sparksHTML}</div>
-          <div class="rank-up-icon-wrap">
-            <div class="rank-up-shine"></div>
-            <div class="rank-up-icon">${newRank.icon}</div>
-          </div>
-          <div class="rank-up-title">RANK UP</div>
+          <div class="rank-up-icon">${newRank.icon}</div>
+          <div class="rank-up-title">RANK UP!</div>
           <div class="rank-up-sub">${prevRank.name} → ${newRank.name}</div>
-          <div class="rank-up-elo-gain">${elo} ELO</div>
         </div>`;
-
       overlay.onclick = () => overlay.remove();
       document.body.appendChild(overlay);
-      spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 100);
+      spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 80);
       triggerLightning();
-
-      if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200]);
-
-      setTimeout(() => overlay.remove(), 4000);
+      setTimeout(() => overlay.remove(), 3000);
     }, 600);
   }
 
