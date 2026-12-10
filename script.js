@@ -61,7 +61,143 @@ function updateProgress() {
   const fill = document.getElementById('progressFill');
   if (fill) fill.style.width = (done / total * 100) + '%';
 }
+//ranks
 
+const RANKS = [
+  { name: 'Bronze', icon: '🥉', min: 0, mult: 1, floor: 0 },
+  { name: 'Silver', icon: '🥈', min: 200, mult: 1.5, floor: 180 },
+  { name: 'Gold', icon: '🥇', min: 500, mult: 2, floor: 470 },
+  { name: 'Platinum', icon: '💎', min: 1000, mult: 2.5, floor: 960 },
+  { name: 'Diamond', icon: '🔥', min: 2000, mult: 3, floor: 1950 }
+];
+
+function getRank(elo) {
+  for (let i = RANKS.length - 1; i >= 0; i--) {
+    if (elo >= RANKS[i].min) return RANKS[i];
+  }
+  return RANKS[0];
+}
+
+function getNextRank(elo) {
+  const current = getRank(elo);
+  const idx = RANKS.indexOf(current);
+  return idx < RANKS.length - 1 ? RANKS[idx + 1] : null;
+}
+
+function calcEloChange(isCorrect, streak, elo) {
+  const rank = getRank(elo);
+  if (isCorrect) {
+    let gain = Math.round(10 * rank.mult);
+    if (streak > 5) gain += (streak - 5) * 2;
+    return gain;
+  } else {
+    const loss = 15;
+    const newElo = Math.max(rank.floor, elo - loss);
+    return newElo - elo;
+  }
+}
+
+function updateEloDisplay() {
+  const elo = loadData('elo', 0);
+  const rank = getRank(elo);
+  const next = getNextRank(elo);
+  const display = document.getElementById('rankDisplay');
+  if (!display) return;
+
+  let progressHTML = '';
+  if (next) {
+    const range = next.min - rank.min;
+    const current = elo - rank.min;
+    const pct = Math.min(100, (current / range) * 100);
+    progressHTML = `<div class="rank-progress"><div class="rank-progress-fill" style="width:${pct}%"></div></div>
+      <div class="rank-next">${next.icon} ${next.name} — ${next.min - elo} ELO</div>`;
+  } else {
+    progressHTML = `<div class="rank-maxed">MAX RANK</div>`;
+  }
+
+  display.innerHTML = `
+    <div class="rank-badge">${rank.icon}</div>
+    <div class="rank-info">
+      <div class="rank-name">${rank.name}</div>
+      <div class="rank-elo">${elo} ELO · x${rank.mult}</div>
+      ${progressHTML}
+    </div>`;
+}
+//stats
+function openSettings() {
+  const overlay = document.createElement('div');
+  overlay.className = 'settings-overlay';
+  overlay.innerHTML = `
+    <div class="settings-card">
+      <div class="settings-title">Настройки</div>
+      <div class="settings-item">
+        <span class="settings-item-label">Сбросить весь прогресс</span>
+        <button class="btn-danger" onclick="resetAllProgress(this)">Сбросить</button>
+      </div>
+      <button class="settings-close" onclick="this.closest('.settings-overlay').remove()">Закрыть</button>
+    </div>`;
+  overlay.onclick = (e) => {
+    if (e.target === overlay) overlay.remove();
+  };
+  document.body.appendChild(overlay);
+}
+
+function resetAllProgress(btn) {
+  btn.textContent = 'Точно?';
+  btn.onclick = () => {
+    localStorage.clear();
+    location.reload();
+  };
+}
+function saveData(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function loadData(key, fallback = null) {
+  const raw = localStorage.getItem(key);
+  return raw ? JSON.parse(raw) : fallback;
+}
+function saveStats(isCorrect) {
+  const stats = loadData('stats', { total: 0, correct: 0 });
+  stats.total++;
+  if (isCorrect) stats.correct++;
+  saveData('stats', stats);
+}
+
+function updateMainStats() {
+  const elo = loadData('elo', 0);
+  const rank = getRank(elo);
+  const stats = loadData('stats', { total: 0, correct: 0 });
+
+  let globalBest = 0;
+  for (const key in database) {
+    const b = loadBestStreak(key);
+    if (b > globalBest) globalBest = b;
+  }
+
+  document.getElementById('mainRankIcon').textContent = rank.icon;
+  document.getElementById('mainEloValue').textContent = elo;
+  document.getElementById('mainRankName').textContent = rank.name;
+  document.getElementById('mainTotalAnswered').textContent = stats.total;
+  document.getElementById('mainAccuracy').textContent =
+    stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) + '%' : '0%';
+  document.getElementById('mainBestStreak').textContent = globalBest;
+}
+
+function confirmExit() {
+  const overlay = document.createElement('div');
+  overlay.className = 'confirm-overlay';
+  overlay.innerHTML = `
+    <div class="confirm-card">
+      <div class="confirm-title">Выйти из темы?</div>
+      <div class="confirm-sub">Прогресс текущей сессии будет потерян</div>
+      <div class="confirm-buttons">
+        <button class="btn-stay" onclick="this.closest('.confirm-overlay').remove()">Остаться</button>
+        <button class="btn-leave" onclick="this.closest('.confirm-overlay').remove(); initTopics();">Выйти</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+}
 //engine
 const stressRawText = `аэропОрты бАнты бОроду бухгАлтеров бухгАлтер вероисповЕдание водопровОд газопровОд граждАнство дефИс дешевИзна диспансЕр догворЁнность докумЕнт досУг еретИк жалюзИ знАчимостт Иксы каталОг квартАл киломЕтр кОнусов корЫсть крАны кремЕнь кремнЯ лЕкторов лОктя локтЕй лыжнЯ мЕстностей намЕрение нарОст нЕдруг недУг некролОг нЕнависть нефтепровОд новостЕй нОвость нОгтя нОготь ногтЕй Отрочество партЕр портфЕль пОручни придАное призЫв свЁкла сирОты сиротА созЫв сосредотОчение срЕдства стАтуя столЯр тамОжня тОрты тУфля цемЕнт цЕнтнер цепОчка
 шАрфы шофЁр экспЕрт вернА вЕрный знАчимый красИвее красИвейший кУхонный ловкА лОвкий мозаИчный оптОвый прозорлИвый слИвовый бралА бралАсь воспринЯть воссоздалА вручИт гналА гналАсь добралА дождалАсь дозвонИться дозИровать ждалА жилОсь закУпорить занЯть заперлА запломбировАть защемИт звалА звонИт кАшлянуть клАла клЕить крАлась кровоточИть лгалА лилА навралА нажелИт надорвалАсь назвалАсь накренИться налилА навралА начАть обзвонИт облегчИть обнялАсь обогналА ободралА ободрИть опОшлить освЕдомиться отбылА отдалА откУпорить отозвалА перезвонИт перелилА плодоносИть пломбировАть повторИт позвалА полилА положИть понЯть послАла прибЫть принЯть рвалА сверлИт снялА совралА создалА сорИт убрала углубИть укрепИт чЕрпать щемИт щЁлкать довезённый зАгнутый зАнятый зАпертый заселЁнный кормЯщий кровоточАщий нажИвший понЯвший прИнятый прожИвший снятА сОгнутый закУпорив начАв начАвшись отдАв поднЯв понЯв прибЫв создАв вОвремя дОверху донЕльзя дОнизу дОсуха зАсветло зАтемно  красИво надОлго ненадОлго`;
@@ -139,13 +275,6 @@ const database = {
       { type: "choice", question: "Выберите правильную форму:", content: "... сестры", options: ["оба", "обе"], correct: "обе" },
       { type: "choice", question: "Родительный падеж:", content: "оба", options: ["обоих", "обоех"], correct: "обоих" },
       { type: "choice", question: "Родительный падеж:", content: "обе", options: ["обоих", "обеих"], correct: "обеих" }
-    ]
-  },
-  orthography: {
-    name: "Орфография",
-    tasks: [
-      { type: "choice", question: "Выберите правильное написание:", content: "пр_вет", options: ["и", "е"], correct: "и" },
-      { type: "input", question: "Вставьте пропущенную букву:", content: "к_рова", correct: "о" }
     ]
   },
   stress_ege: {
@@ -463,12 +592,15 @@ function initTopics() {
   document.getElementById('topic-screen').classList.remove('hidden');
   document.getElementById('task-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.add('hidden');
+  updateMainStats();
 }
 
 function selectTopic(topicKey) {
   currentTopic = topicKey;
   taskQueue = shuffleArray([...database[topicKey].tasks]);
   streak = 0;
+  updateStreakEffects();
+  updateEloDisplay();
   bestStreak = loadBestStreak(topicKey);
 
   document.getElementById('topic-screen').classList.add('hidden');
@@ -478,6 +610,7 @@ function selectTopic(topicKey) {
 
 function loadTask() {
   updateProgress();
+  updateEloDisplay();
   const taskScreen = document.getElementById('task-screen');
   taskScreen.classList.remove('task-enter');
   void taskScreen.offsetWidth;
@@ -588,6 +721,19 @@ function checkAnswer() {
   } else if (task.type === 'stress') {
     isCorrect = selectedVowelIndex === task.correct;
   }
+  saveStats(isCorrect);
+  let elo = loadData('elo', 0);
+  const prevRank = getRank(elo);
+  const change = calcEloChange(isCorrect, streak, elo);
+  elo += change;
+  saveData('elo', elo);
+  const newRank = getRank(elo);
+
+  const eloPopup = document.createElement('div');
+  eloPopup.className = `elo-change ${change >= 0 ? 'positive' : 'negative'}`;
+  eloPopup.textContent = change >= 0 ? `+${change}` : `${change}`;
+  document.body.appendChild(eloPopup);
+  setTimeout(() => eloPopup.remove(), 1000);
 
   const inlineResult = document.getElementById('inlineResult');
   inlineResult.className = isCorrect ? 'correct' : 'incorrect';
@@ -609,6 +755,15 @@ function checkAnswer() {
     spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2,
                   Math.min(20 + streak * 5, 80));
     screenFlash();
+    if (streak === 5 || streak === 10 || streak === 15 || streak === 20 || streak === 30) {
+      triggerLightning();
+    }
+
+    if (streak >= 5) {
+      spawnFireParticles(Math.min(streak, 25));
+    }
+
+    updateStreakEffects();
 
     inlineResult.innerHTML = `✓ Правильно! Страйк: ${streak} <span class="streak-fire">🔥</span>`;
   } else {
@@ -623,6 +778,51 @@ function checkAnswer() {
       ? task.content.split('').map((c, i) => i === task.correct ? c.toUpperCase() : c).join('')
       : task.correct;
     inlineResult.innerHTML = `✗ Ошибка! Страйк сброшен. Правильный ответ: ${correctDisplay}`;
+    document.body.className = '';
+    const taskScreen = document.getElementById('task-screen');
+    taskScreen.classList.remove('on-fire');
+    document.getElementById('streak-display').classList.remove('fire-active');
+  }
+
+  updateEloDisplay();
+
+  if (newRank !== prevRank && isCorrect) {
+    setTimeout(() => {
+      const overlay = document.createElement('div');
+      overlay.className = 'rank-up-overlay';
+
+      let sparksHTML = '';
+      for (let i = 0; i < 30; i++) {
+        const angle = (Math.PI * 2 * i) / 30;
+        const dist = 100 + Math.random() * 150;
+        const sx = Math.cos(angle) * dist;
+        const sy = Math.sin(angle) * dist;
+        const dur = 0.6 + Math.random() * 0.8;
+        sparksHTML += `<div class="rank-up-spark" style="--sx:${sx}px;--sy:${sy}px;--dur:${dur}s;animation-delay:${0.3 + Math.random() * 0.3}s"></div>`;
+      }
+
+      overlay.innerHTML = `
+        <div class="rank-up-card">
+          <div class="rank-up-rays"></div>
+          <div class="rank-up-particles">${sparksHTML}</div>
+          <div class="rank-up-icon-wrap">
+            <div class="rank-up-shine"></div>
+            <div class="rank-up-icon">${newRank.icon}</div>
+          </div>
+          <div class="rank-up-title">RANK UP</div>
+          <div class="rank-up-sub">${prevRank.name} → ${newRank.name}</div>
+          <div class="rank-up-elo-gain">${elo} ELO</div>
+        </div>`;
+
+      overlay.onclick = () => overlay.remove();
+      document.body.appendChild(overlay);
+      spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 100);
+      triggerLightning();
+
+      if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200]);
+
+      setTimeout(() => overlay.remove(), 4000);
+    }, 600);
   }
 
   document.getElementById('checkBtn').classList.add('hidden');
@@ -656,4 +856,56 @@ document.addEventListener('keydown', (e) => {
     checkAnswer();
   }
 });
+function updateStreakEffects() {
+  document.body.className = '';
+  const taskScreen = document.getElementById('task-screen');
+  const streakDisplay = document.getElementById('streak-display');
+
+  if (streak >= 20) {
+    document.body.classList.add('streak-20');
+    taskScreen.classList.add('on-fire');
+    streakDisplay.classList.add('fire-active');
+  } else if (streak >= 15) {
+    document.body.classList.add('streak-15');
+    taskScreen.classList.add('on-fire');
+    streakDisplay.classList.add('fire-active');
+  } else if (streak >= 10) {
+    document.body.classList.add('streak-10');
+    taskScreen.classList.add('on-fire');
+    streakDisplay.classList.add('fire-active');
+  } else if (streak >= 5) {
+    document.body.classList.add('streak-5');
+    streakDisplay.classList.add('fire-active');
+  } else {
+    taskScreen.classList.remove('on-fire');
+    streakDisplay.classList.remove('fire-active');
+  }
+}
+
+function spawnFireParticles(count = 15) {
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'fire-particle';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.setProperty('--duration', (1 + Math.random() * 1.5) + 's');
+      p.style.width = (6 + Math.random() * 6) + 'px';
+      p.style.height = p.style.width;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 2500);
+    }, i * 80);
+  }
+}
+
+function triggerLightning() {
+  const flash = document.createElement('div');
+  flash.className = 'lightning-flash';
+  flash.style.animation = 'lightningStrike 0.4s ease-out';
+  document.body.appendChild(flash);
+  setTimeout(() => flash.remove(), 400);
+
+  if (navigator.vibrate) {
+    navigator.vibrate([50, 30, 50, 30, 100]);
+  }
+}
 initTopics();

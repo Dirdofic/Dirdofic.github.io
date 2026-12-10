@@ -9,15 +9,40 @@
 <body>
 <div class="container">
 
-  <div id="topic-screen">
-    <h2>Выберите тему:</h2>
-    <div class="topics" id="topicsList"></div>
-  </div>
+    <div id="topic-screen">
+      <div class="main-stats">
+        <div class="stat-card elo-card">
+          <div class="stat-icon" id="mainRankIcon"></div>
+          <div class="stat-value" id="mainEloValue"></div>
+          <div class="stat-label" id="mainRankName"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-value" id="mainTotalAnswered">0</div>
+          <div class="stat-label">Всего ответов</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="mainAccuracy">0%</div>
+          <div class="stat-label">Точность</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value" id="mainBestStreak">0</div>
+          <div class="stat-label">Лучший стрик</div>
+        </div>
+      </div>
+      <button id="settingsBtn" class="settings-btn" onclick="openSettings()">⚙️</button>
+      <h2>Выберите тему:</h2>
+      <div class="topics" id="topicsList"></div>
+    </div>
 
 
 
 <div id="task-screen" class="hidden">
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="rankDisplay" class="rank-display"></div>
+    <button id="exitBtn" class="exit-btn" onclick="confirmExit()">✕ Выход</button>
   <h2 id="questionText"></h2>
   <div id="streak-display" style="font-size: 16px; color: #666; margin-bottom: 10px;"></div>
   <div id="content"></div>
