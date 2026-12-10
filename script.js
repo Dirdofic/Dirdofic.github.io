@@ -1,3 +1,68 @@
+//effects
+function spawnConfetti(x, y, count = 40) {
+  const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff922b', '#cc5de8'];
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-particle';
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+    const velocity = 80 + Math.random() * 160;
+    const tx = Math.cos(angle) * velocity;
+    const ty = Math.sin(angle) * velocity - 60;
+    const rot = (Math.random() - 0.5) * 720;
+    const duration = 0.6 + Math.random() * 0.5;
+
+    p.style.left = x + 'px';
+    p.style.top = y + 'px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.setProperty('--tx', tx + 'px');
+    p.style.setProperty('--ty', ty + 'px');
+    p.style.setProperty('--rot', rot + 'deg');
+    p.style.setProperty('--duration', duration + 's');
+    p.style.width = (6 + Math.random() * 8) + 'px';
+    p.style.height = (6 + Math.random() * 8) + 'px';
+
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), duration * 1000 + 100);
+  }
+}
+
+function screenFlash(color = 'rgba(76,175,80,0.25)') {
+  const overlay = document.createElement('div');
+  overlay.className = 'flash-overlay';
+  document.body.appendChild(overlay);
+  setTimeout(() => overlay.remove(), 500);
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.option-btn, .topic-btn, #checkBtn, #nextBtn');
+  if (!btn) return;
+  const rect = btn.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  const size = Math.max(rect.width, rect.height);
+  ripple.style.width = ripple.style.height = size + 'px';
+  ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+  ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 500);
+});
+
+function shakeElement(el) {
+  el.classList.remove('shake');
+  void el.offsetWidth;
+  el.classList.add('shake');
+  setTimeout(() => el.classList.remove('shake'), 450);
+}
+
+function updateProgress() {
+  const total = database[currentTopic].tasks.length;
+  const remaining = taskQueue.length;
+  const done = total - remaining;
+  const fill = document.getElementById('progressFill');
+  if (fill) fill.style.width = (done / total * 100) + '%';
+}
+
+//engine
 const stressRawText = `аэропОрты бАнты бОроду бухгАлтеров бухгАлтер вероисповЕдание водопровОд газопровОд граждАнство дефИс дешевИзна диспансЕр догворЁнность докумЕнт досУг еретИк жалюзИ знАчимостт Иксы каталОг квартАл киломЕтр кОнусов корЫсть крАны кремЕнь кремнЯ лЕкторов лОктя локтЕй лыжнЯ мЕстностей намЕрение нарОст нЕдруг недУг некролОг нЕнависть нефтепровОд новостЕй нОвость нОгтя нОготь ногтЕй Отрочество партЕр портфЕль пОручни придАное призЫв свЁкла сирОты сиротА созЫв сосредотОчение срЕдства стАтуя столЯр тамОжня тОрты тУфля цемЕнт цЕнтнер цепОчка
 шАрфы шофЁр экспЕрт вернА вЕрный знАчимый красИвее красИвейший кУхонный ловкА лОвкий мозаИчный оптОвый прозорлИвый слИвовый бралА бралАсь воспринЯть воссоздалА вручИт гналА гналАсь добралА дождалАсь дозвонИться дозИровать ждалА жилОсь закУпорить занЯть заперлА запломбировАть защемИт звалА звонИт кАшлянуть клАла клЕить крАлась кровоточИть лгалА лилА навралА нажелИт надорвалАсь назвалАсь накренИться налилА навралА начАть обзвонИт облегчИть обнялАсь обогналА ободралА ободрИть опОшлить освЕдомиться отбылА отдалА откУпорить отозвалА перезвонИт перелилА плодоносИть пломбировАть повторИт позвалА полилА положИть понЯть послАла прибЫть принЯть рвалА сверлИт снялА совралА создалА сорИт убрала углубИть укрепИт чЕрпать щемИт щЁлкать довезённый зАгнутый зАнятый зАпертый заселЁнный кормЯщий кровоточАщий нажИвший понЯвший прИнятый прожИвший снятА сОгнутый закУпорив начАв начАвшись отдАв поднЯв понЯв прибЫв создАв вОвремя дОверху донЕльзя дОнизу дОсуха зАсветло зАтемно  красИво надОлго ненадОлго`;
 function parseStressWords(text) {
@@ -412,6 +477,11 @@ function selectTopic(topicKey) {
 }
 
 function loadTask() {
+  updateProgress();
+  const taskScreen = document.getElementById('task-screen');
+  taskScreen.classList.remove('task-enter');
+  void taskScreen.offsetWidth;
+  taskScreen.classList.add('task-enter');
   if (taskQueue.length === 0) {
     alert(`🎉 Тема пройдена! Твой лучший страйк: ${bestStreak}`);
     initTopics();
@@ -495,6 +565,7 @@ function selectOption(btn, option) {
   btn.classList.add('selected');
   selectedOption = option;
   document.getElementById('checkBtn').disabled = false;
+  if (navigator.vibrate) navigator.vibrate(10);
 }
 
 function selectVowel(span, index) {
@@ -502,6 +573,7 @@ function selectVowel(span, index) {
   span.classList.add('selected');
   selectedVowelIndex = index;
   document.getElementById('checkBtn').disabled = false;
+  if (navigator.vibrate) navigator.vibrate(10);
 }
 
 function checkAnswer() {
@@ -528,11 +600,25 @@ function checkAnswer() {
       saveBestStreak(currentTopic, bestStreak);
     }
     taskQueue.shift();
-    inlineResult.innerHTML = `✓ Правильно! Страйк: ${streak} 🔥`;
+
+    const contentEl = document.getElementById('content');
+    contentEl.classList.add('correct-pop');
+    setTimeout(() => contentEl.classList.remove('correct-pop'), 400);
+
+    const rect = contentEl.getBoundingClientRect();
+    spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2,
+                  Math.min(20 + streak * 5, 80));
+    screenFlash();
+
+    inlineResult.innerHTML = `✓ Правильно! Страйк: ${streak} <span class="streak-fire">🔥</span>`;
   } else {
     streak = 0;
     const failedTask = taskQueue.shift();
     taskQueue.push(failedTask);
+
+    shakeElement(document.getElementById('task-screen'));
+    if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+
     const correctDisplay = task.type === 'stress'
       ? task.content.split('').map((c, i) => i === task.correct ? c.toUpperCase() : c).join('')
       : task.correct;
