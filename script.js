@@ -2,7 +2,7 @@ const stressRawText = `аэропОрты бАнты бОроду бухгАлт
 шАрфы шофЁр экспЕрт вернА вЕрный знАчимый красИвее красИвейший кУхонный ловкА лОвкий мозаИчный оптОвый прозорлИвый слИвовый бралА бралАсь воспринЯть воссоздалА вручИт гналА гналАсь добралА дождалАсь дозвонИться дозИровать ждалА жилОсь закУпорить занЯть заперлА запломбировАть защемИт звалА звонИт кАшлянуть клАла клЕить крАлась кровоточИть лгалА лилА навралА нажелИт надорвалАсь назвалАсь накренИться налилА навралА начАть обзвонИт облегчИть обнялАсь обогналА ободралА ободрИть опОшлить освЕдомиться отбылА отдалА откУпорить отозвалА перезвонИт перелилА плодоносИть пломбировАть повторИт позвалА полилА положИть понЯть послАла прибЫть принЯть рвалА сверлИт снялА совралА создалА сорИт убрала углубИть укрепИт чЕрпать щемИт щЁлкать довезённый зАгнутый зАнятый зАпертый заселЁнный кормЯщий кровоточАщий нажИвший понЯвший прИнятый прожИвший снятА сОгнутый закУпорив начАв начАвшись отдАв поднЯв понЯв прибЫв создАв вОвремя дОверху донЕльзя дОнизу дОсуха зАсветло зАтемно  красИво надОлго ненадОлго`;
 function parseStressWords(text) {
   return text
-    .split(/[\s\n]+/) // Разделяем по пробелам и переносам строк
+    .split(/[\s\n]+/)
     .filter(w => w.length > 0)
     .map(word => {
       for (let i = 0; i < word.length; i++) {
@@ -10,7 +10,7 @@ function parseStressWords(text) {
           return { type: "stress", question: "Где ударение?", content: word.toLowerCase(), correct: i };
         }
       }
-      return null; // Если заглавной нет - пропускаем
+      return null;
     })
     .filter(t => t !== null);
 }
@@ -18,21 +18,21 @@ const database = {
   numerals: {
     name: "Числительные",
     tasks: [
-      
+
       { type: "choice", question: "Родительный падеж:", content: "сорок", options: ["сорока", "сороков"], correct: "сорока" },
       { type: "choice", question: "Дательный падеж:", content: "сорок", options: ["сорока", "сорокам"], correct: "сорокам" },
       { type: "choice", question: "Творительный падеж:", content: "сорок", options: ["сороками", "сорока"], correct: "сороками" },
       { type: "choice", question: "Предложный падеж:", content: "сорок", options: ["о сорока", "о сороках"], correct: "о сорока" },
-      
+
       { type: "choice", question: "Родительный падеж:", content: "девяносто", options: ["девяноста", "девяностов"], correct: "девяноста" },
       { type: "choice", question: "Дательный падеж:", content: "девяносто", options: ["девяносту", "девяностам"], correct: "девяносту" },
       { type: "choice", question: "Творительный падеж:", content: "девяносто", options: ["девяноста", "девяностами"], correct: "девяностами" },
-      
+
       { type: "choice", question: "Родительный падеж:", content: "сто", options: ["ста", "стов"], correct: "ста" },
       { type: "choice", question: "Дательный падеж:", content: "сто", options: ["сту", "ста"], correct: "ста" },
       { type: "choice", question: "Предложный падеж:", content: "сто", options: ["о ста", "о стое"], correct: "о ста" },
 
-      
+
       { type: "choice", question: "Родительный падеж:", content: "пятьдесят", options: ["пятидесяти", "пятьдесяти"], correct: "пятидесяти" },
       { type: "choice", question: "Дательный падеж:", content: "пятьдесят", options: ["пятидесяти", "пятидесятам"], correct: "пятидесяти" },
       { type: "choice", question: "Творительный падеж:", content: "пятьдесят", options: ["пятьюдесятью", "пятьюдесятями"], correct: "пятьюдесятью" },
@@ -48,7 +48,7 @@ const database = {
       { type: "choice", question: "Родительный падеж:", content: "восемьдесят", options: ["восьмидесяти", "восемьдесяти"], correct: "восьмидесяти" },
       { type: "choice", question: "Творительный падеж:", content: "восемьдесят", options: ["восьмьюдесятью", "восемьюдесятью"], correct: "восьмьюдесятью" },
 
-      
+
       { type: "choice", question: "Родительный падеж:", content: "двести", options: ["двухсот", "двустов"], correct: "двухсот" },
       { type: "choice", question: "Дательный падеж:", content: "двести", options: ["двумстам", "двухстам"], correct: "двумстам" },
       { type: "choice", question: "Творительный падеж:", content: "двести", options: ["двумястами", "двухстами"], correct: "двумястами" },
@@ -67,7 +67,7 @@ const database = {
       { type: "choice", question: "Творительный падеж:", content: "пятьсот", options: ["пятьюстами", "пятьюстами"], correct: "пятьюстами" },
       { type: "choice", question: "Предложный падеж:", content: "пятьсот", options: ["о пятистах", "о пятьстах"], correct: "о пятистах" },
 
-    
+
       { type: "choice", question: "Сборное числительное:", content: "... студентов", options: ["трое", "три"], correct: "трое" },
       { type: "choice", question: "Сборное числительное:", content: "... детей", options: ["двое", "два"], correct: "двое" },
       { type: "choice", question: "Выберите правильную форму:", content: "... брата", options: ["оба", "обе"], correct: "оба" },
@@ -86,8 +86,276 @@ const database = {
   stress_ege: {
     name: "Ударения ЕГЭ",
     tasks: parseStressWords(stressRawText)
+  },
+  pristavki: {
+    name: "Приставки",
+    tasks: [{ type: "choice", question: "Приближение:", content: "_ехать к станции", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Приближение:", content: "_бежать", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Приближение:", content: "_лететь", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Присоединение:", content: "_шить пуговицу", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Присоединение:", content: "_клеить марку", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Присоединение:", content: "_винтить крышку", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Примыкание:", content: "_морский край", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Примыкание:", content: "_школьный участок", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Неполнота действия:", content: "_сесть на диван", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Неполнота действия:", content: "_открыть дверь", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Неполнота действия:", content: "_лечь отдохнуть", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Близость к чему-либо:", content: "_дорожный посёлок", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Близость к чему-либо:", content: "_волжский город", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Близость к чему-либо:", content: "_городской район", options: ["при-", "пре-"], correct: "при-" },
+    { type: "choice", question: "Значение «очень»:", content: "_мудрый старец", options: ["при-", "пре-"], correct: "пре-" },
+    { type: "choice", question: "Значение «очень»:", content: "_красный", options: ["при-", "пре-"], correct: "пре-" },
+    { type: "choice", question: "Значение «очень»:", content: "_интересный", options: ["при-", "пре-"], correct: "пре-" },
+    { type: "choice", question: "Значение «очень»:", content: "_хороший", options: ["при-", "пре-"], correct: "пре-" },
+    { type: "choice", question: "Значение «пере» (= через, повторно):", content: "_одолеть препятствие", options: ["при-", "пре-"], correct: "пре-" },
+    { type: "choice", question: "Значение «пере» (= через, повторно):", content: "_ступить границу", options: ["при-", "пре-"], correct: "пре-" },
+    { type: "choice", question: "Значение «пере» (= через, повторно):", content: "_образовать слово", options: ["при-", "пре-"], correct: "пре-" },
+    { type: "choice", question: "Значение «пере» (= через, повторно):", content: "_рвать верёвку", options: ["при-", "пре-"], correct: "пре-" }]
+  },
+  minimum_2_korni_hint: {
+    name: "Минимум корни с подсказками",
+    tasks: [
+    { type: "choice", question: "Без ударения - О, под ударением - А:", content: "заг_релый", options: ["загорелый", "загарелый"], correct: "загорелый" },
+    { type: "input", question: "Без ударения - О, под ударением - А:", content: "уг_реть", correct: "о" },
+    { type: "input", question: "Без ударения - О, под ударением - А:", content: "покл_ниться", correct: "о" },
+    { type: "input", question: "Без ударения - О, под ударением - А:", content: "скл_нение", correct: "о" },
+    { type: "input", question: "Без ударения - О, под ударением - А:", content: "тв_рение", correct: "о" },
+    { type: "input", question: "Без ударения - О, под ударением - А:", content: "притв_риться", correct: "о" },
+    { type: "input", question: "Без ударения - А, под ударением - О (зОри):", content: "з_рница", correct: "а" },
+    { type: "input", question: "Без ударения - А, под ударением - О:", content: "оз_рение", correct: "а" },
+    { type: "input", question: "В корне ПЛАВ всегда А:", content: "пл_вучий", correct: "а" },
+    { type: "input", question: "В корне ПЛАВ всегда А:", content: "попл_вок", correct: "а" },
+    { type: "input", question: "Исключение (пловец, пловчиха, плывун):", content: "пл_вец", correct: "о" },
+    { type: "input", question: "Исключение (пловец, пловчиха, плывун):", content: "пл_вчиха", correct: "о" },
+    { type: "input", question: "Исключение (пловец, пловчиха, плывун):", content: "пл_вун", correct: "ы" },
+    { type: "input", question: "Исключение (выгарки, изгарь, пригарь):", content: "выг_рки", correct: "а" },
+    { type: "input", question: "Исключение (выгарки, изгарь, пригарь):", content: "изг_рь", correct: "а" },
+    { type: "input", question: "Исключение (выгарки, изгарь, пригарь):", content: "приг_рь", correct: "а" },
+    { type: "input", question: "Исключение (утварь):", content: "утв_рь", correct: "а" },
+
+    { type: "choice", question: "Перед СТ и Щ - А, перед С - О:", content: "р_стение", options: ["растение", "росение"], correct: "растение" },
+    { type: "input", question: "Перед СТ и Щ - А, перед С - О:", content: "выр_щенный", correct: "а" },
+    { type: "input", question: "Перед СТ и Щ - А, перед С - О:", content: "нар_стать", correct: "а" },
+    { type: "input", question: "Перед СТ и Щ - А, перед С - О:", content: "водор_сли", correct: "о" },
+    { type: "input", question: "Перед СТ и Щ - А, перед С - О:", content: "зар_сль", correct: "о" },
+    { type: "input", question: "Исключение (росток, ростовщик, Ростов, Ростислав):", content: "р_сток", correct: "о" },
+    { type: "input", question: "Исключение (росток, ростовщик, Ростов, Ростислав):", content: "р_стовщик", correct: "о" },
+    { type: "input", question: "Исключение (росток, ростовщик, Ростов, Ростислав):", content: "Р_стов", correct: "о" },
+    { type: "input", question: "Исключение (росток, ростовщик, Ростов, Ростислав):", content: "Р_стислав", correct: "о" },
+    { type: "input", question: "Исключение (подростковый, на вырост):", content: "подр_стковый", correct: "о" },
+    { type: "input", question: "Исключение - единственное с А перед С:", content: "отр_сль", correct: "а" },
+    { type: "input", question: "Исключение (подростковый, на вырост):", content: "на выр_ст", correct: "о" },
+    { type: "input", question: "Перед К - А, перед Ч - О:", content: "ск_кать", correct: "а" },
+    { type: "input", question: "Перед К - А, перед Ч - О:", content: "ск_калка", correct: "а" },
+    { type: "input", question: "Перед К - А, перед Ч - О:", content: "выск_чить", correct: "о" },
+    { type: "input", question: "Исключение (скачу, скачок):", content: "ск_чу", correct: "а" },
+    { type: "input", question: "Исключение (скачу, скачок):", content: "ск_чок", correct: "а" },
+
+    { type: "choice", question: "Есть суффикс А после корня - И, нет - Е:", content: "соб_рать", options: ["собирать", "соберать"], correct: "собирать" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е:", content: "соб_ру", correct: "е" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е:", content: "выб_рать", correct: "и" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е:", content: "зад_рёт", correct: "е" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е:", content: "зам_реть", correct: "е" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е:", content: "зам_рать", correct: "и" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е:", content: "зап_реть", correct: "е" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е:", content: "зап_рать", correct: "и" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е:", content: "раст_реть", correct: "е" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е:", content: "выт_реть", correct: "е" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е:", content: "бл_стать", correct: "и" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е:", content: "бл_стеть", correct: "е" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е (ЖИГ/ЖЕГ):", content: "заж_гать", correct: "и" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е (ЖИГ/ЖЕГ):", content: "заж_чь", correct: "е" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е (СТИЛ/СТЕЛ):", content: "расст_лать", correct: "и" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е (СТИЛ/СТЕЛ):", content: "расст_лить", correct: "е" },
+    { type: "input", question: "Есть суффикс А после корня - И, нет - Е (ЧИТ/ЧЕТ):", content: "выч_тать", correct: "и" },
+    { type: "input", question: "Нет суффикса А - в корне Е (ЧИТ/ЧЕТ):", content: "выч_т", correct: "е" },
+    { type: "input", question: "Исключение - Е, хотя есть суффикс А:", content: "соч_тать", correct: "е" },
+    { type: "input", question: "Исключение - Е, хотя есть суффикс А:", content: "соч_тание", correct: "е" },
+    { type: "input", question: "Есть суффикс А после корня - А, нет - О (КАС/КОС):", content: "к_саться", correct: "а" },
+    { type: "input", question: "Есть суффикс А после корня - А, нет - О (КАС/КОС):", content: "к_снуться", correct: "о" },
+    { type: "input", question: "Есть суффикс А после корня - А, нет - О (ЛАГ/ЛОЖ):", content: "прил_гать", correct: "а" },
+    { type: "input", question: "Есть суффикс А после корня - А, нет - О (ЛАГ/ЛОЖ):", content: "прил_жить", correct: "о" },
+    { type: "input", question: "Есть суффикс А после корня - А, нет - О (ЛАГ/ЛОЖ):", content: "предпол_гать", correct: "а" },
+    { type: "input", question: "Есть суффикс А после корня - А, нет - О (ЛАГ/ЛОЖ):", content: "предпол_жить", correct: "о" },
+
+    { type: "choice", question: "А - «погружать в жидкость», О - «пропускать жидкость»:", content: "обм_кнуть перо", options: ["обмакнуть", "обмокнуть"], correct: "обмакнуть" },
+    { type: "choice", question: "А - «погружать в жидкость», О - «пропускать жидкость»:", content: "непром_каемый плащ", options: ["непромакаемый", "непромокаемый"], correct: "непромокаемый" },
+    { type: "input", question: "О - «пропускать, впитывать жидкость»:", content: "пром_кательная бумага", correct: "о" },
+    { type: "input", question: "О - «пропускать, впитывать жидкость»:", content: "вым_кнуть под дождём", correct: "о" },
+    { type: "input", question: "А - «равный, одинаковый», О - «прямой, гладкий»:", content: "ур_внение", correct: "а" },
+    { type: "input", question: "А - «равный, одинаковый», О - «прямой, гладкий»:", content: "ср_внить", correct: "а" },
+    { type: "input", question: "А - «равный, одинаковый», О - «прямой, гладкий»:", content: "пор_внять счёт", correct: "а" },
+    { type: "input", question: "А - «равный, одинаковый», О - «прямой, гладкий»:", content: "разр_внять грядку", correct: "о" },
+    { type: "input", question: "А - «равный, одинаковый», О - «прямой, гладкий»:", content: "подр_внять кусты", correct: "о" },
+    { type: "input", question: "Исключение (равнина, уровень, поровну, ровесник):", content: "р_внина", correct: "а" },
+    { type: "input", question: "Исключение (равнина, уровень, поровну, ровесник):", content: "ур_вень", correct: "о" },
+    { type: "input", question: "Исключение (равнина, уровень, поровну, ровесник):", content: "пор_вну", correct: "о" },
+    { type: "input", question: "Исключение (равнина, уровень, поровну, ровесник):", content: "р_весник", correct: "о" },
+    { type: "input", question: "Исключение - всегда О, в любом значении:", content: "выр_внять", correct: "о" }
+    ]
+  },
+  minimum_2_korni_nohint: {
+    name: "Минимум Корни без подсказок",
+    tasks:[
+
+    { type: "choice", question: "Выберите верное написание:", content: "заг_релый", options: ["загорелый", "загарелый"], correct: "загорелый" },
+    { type: "choice", question: "Выберите верное написание:", content: "уг_реть", options: ["угореть", "угареть"], correct: "угореть" },
+    { type: "choice", question: "Выберите верное написание:", content: "к_мбайн", options: ["комбайн", "камбайн"], correct: "комбайн" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "покл_ниться", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "скл_нение", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "тв_рение", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "притв_риться", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "з_рница", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "оз_рение", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "пл_вучий", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "попл_вок", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "пл_вец (искл.)", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "пл_вчиха (искл.)", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "пл_вун (искл.)", correct: "ы" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "выг_рки (искл.)", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "изг_рь (искл.)", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "приг_рь (искл.)", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "утв_рь (искл.)", correct: "а" },
+
+    { type: "input", question: "Вставьте пропущенную букву:", content: "р_стение", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "выр_щенный", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "нар_стать", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "водор_сли", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "зар_сль", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "р_сток (искл.)", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "р_стовщик (искл.)", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "Р_стов (искл.)", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "Р_стислав (искл.)", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "подр_стковый (искл.)", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "отр_сль (искл.)", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "на выр_ст (искл.)", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "ск_кать", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "ск_калка", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "выск_чить", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "ск_чу (искл.)", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "ск_чок (искл.)", correct: "а" },
+
+
+    { type: "choice", question: "Выберите верное написание:", content: "соб_рать", options: ["собирать", "соберать"], correct: "собирать" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "соб_ру", correct: "е" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "выб_рать", correct: "и" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "зад_рёт", correct: "е" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "зам_реть", correct: "е" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "зам_рать", correct: "и" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "зап_реть", correct: "е" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "зап_рать", correct: "и" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "раст_реть", correct: "е" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "выт_реть", correct: "е" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "бл_стать", correct: "и" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "бл_стеть", correct: "е" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "заж_гать", correct: "и" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "заж_чь", correct: "е" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "расст_лать", correct: "и" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "расст_лить", correct: "е" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "выч_тать", correct: "и" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "выч_ет", correct: "т" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "соч_тать (искл.)", correct: "е" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "соч_тание (искл.)", correct: "е" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "к_саться", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "к_снуться", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "прил_гать", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "прил_жить", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "предпол_гать", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "предпол_жить", correct: "о" },
+
+    { type: "choice", question: "«Погружать в жидкость»:", content: "обм_кнуть перо", options: ["обмакнуть", "обмокнуть"], correct: "обмакнуть" },
+    { type: "choice", question: "«Пропускать жидкость»:", content: "непром_каемый плащ", options: ["непромакаемый", "непромокаемый"], correct: "непромокаемый" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "промок_тельная бумага", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "вымок_ть под дождём", correct: "ну" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "ур_внение", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "ср_внить", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "пор_внять счёт", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "разр_внять грядку", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "подр_внять кусты", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "р_внина (искл.)", correct: "а" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "ур_вень (искл.)", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "пор_вну (искл.)", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "р_весник (искл.)", correct: "о" },
+    { type: "input", question: "Вставьте пропущенную букву:", content: "выр_внять (в любом значении)", correct: "о" }]
+  },
+  minimum_2: {
+    name: "Минимум 2 ОРФОГРАФИЯ",
+    tasks: [
+      { type: "input", question: "Вставьте пропущенную букву:", content: "д_л_катес", correct: "еи" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "д_м_крат", correct: "ео" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "д_м_нстрировать", correct: "ео" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "д_/_лог", correct: "иа" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "д_/_п_зон", correct: "иаа" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "д_нам_ка", correct: "ии" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "д_р_жёр", correct: "ии" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "д_спетч_р", correct: "ие" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "д_станция", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "", correct: "" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "д_сц_пл_нированный", correct: "иии" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ж_лание", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ж_раф", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ж_кей", correct: "о" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ж_нглёр", correct: "о" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ж_ри", correct: "ю" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "зн_ком_ться", correct: "аи" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "знам_новать", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "игн_рировать", correct: "о" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "иде_лизировать", correct: "а" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ижд_венец", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "илл_зия", correct: "ю" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "инд_вид", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "индив_дуальный", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ин_й", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "инж_нер", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ин_циатива", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "инт_ллект", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "инт_ллигенция", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "инт_нсивный", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "инт_рьер", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "иска_ить", correct: "з" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ист_нный", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "к_мпания (мероприятие)", correct: "а" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кам_рка", correct: "о" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кан_тель", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кан_нада", correct: "о" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "канц_лярия", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кап_шон", correct: "ю" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кард_нальный", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кар_катура", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кас_тка (птица семейства ласточек)", correct: "а" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кат_комба", correct: "а" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кат_строфа", correct: "а" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "квал_фикация", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кв_танция", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ков_рный", correct: "а" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "колд_н", correct: "у" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кол_бание", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ко_лектив", correct: "л" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ко_лекционировать", correct: "л" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "коло_сальный", correct: "с" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "комб_нация", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "ком_дия", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "к_мпания (группа людей, фирма)", correct: "о" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "комп_тентный", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "комп_тенция", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "комп_нент", correct: "о" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "компь_терный", correct: "ю" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "комф_рт", correct: "о" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "конв_рт", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "конк_рент", correct: "у" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "конк_ренция", correct: "у" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "конт_нент", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "конф_ренция", correct: "е" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "конфл_ктовать", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "конф_рка", correct: "о" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кор_фей", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кор_чневый", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "корз_на", correct: "и" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кос_тка (млекопитающее семейства дельфиновых)", correct: "а" },
+      { type: "input", question: "Вставьте пропущенную букву:", content: "кром_шный", correct: "е" }
+    ]
   }
-  
+
 };
 
 
@@ -95,8 +363,8 @@ let currentTopic = null;
 let taskQueue = [];
 let selectedOption = null;
 let selectedVowelIndex = null;
-let streak = 0; // Текущая серия правильных ответов
-let bestStreak = 0; // Лучший рекорд для текущей темы
+let streak = 0;
+let bestStreak = 0;
 
 function shuffleArray(array) {
   for (let i = array.length - 1; i > 0; i--) {
@@ -120,7 +388,7 @@ function saveBestStreak(topicKey, value) {
 function initTopics() {
   const topicsDiv = document.getElementById('topicsList');
   topicsDiv.innerHTML = '';
-  
+
   for (const key in database) {
     const btn = document.createElement('button');
     btn.className = 'topic-btn';
@@ -130,7 +398,7 @@ function initTopics() {
     btn.onclick = () => selectTopic(key);
     topicsDiv.appendChild(btn);
   }
-  
+
   document.getElementById('topic-screen').classList.remove('hidden');
   document.getElementById('task-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.add('hidden');
@@ -141,7 +409,7 @@ function selectTopic(topicKey) {
   taskQueue = shuffleArray([...database[topicKey].tasks]);
   streak = 0;
   bestStreak = loadBestStreak(topicKey);
-  
+
   document.getElementById('topic-screen').classList.add('hidden');
   document.getElementById('task-screen').classList.remove('hidden');
   loadTask();
@@ -153,28 +421,28 @@ function loadTask() {
     initTopics();
     return;
   }
-  
+
   const task = taskQueue[0];
   document.getElementById('questionText').textContent = task.question;
-  
+
   // Обновляем отображение страйка над заданием
   const streakDisplay = document.getElementById('streak-display');
   if (streakDisplay) {
     streakDisplay.textContent = `Текущий страйк: ${streak} | Рекорд темы: ${bestStreak}`;
   }
-  
+
   const contentDiv = document.getElementById('content');
   contentDiv.innerHTML = '';
-  
+
   if (task.type === 'choice') {
     const wordDiv = document.createElement('div');
     wordDiv.className = 'word';
     wordDiv.textContent = task.content;
     contentDiv.appendChild(wordDiv);
-    
+
     const optionsDiv = document.createElement('div');
     optionsDiv.className = 'options';
-    
+
     task.options.forEach(opt => {
       const btn = document.createElement('button');
       btn.className = 'option-btn';
@@ -183,13 +451,13 @@ function loadTask() {
       optionsDiv.appendChild(btn);
     });
     contentDiv.appendChild(optionsDiv);
-    
+
   } else if (task.type === 'input') {
     const wordDiv = document.createElement('div');
     wordDiv.className = 'word';
     wordDiv.textContent = task.content;
     contentDiv.appendChild(wordDiv);
-    
+
     const input = document.createElement('input');
     input.type = 'text';
     input.id = 'answerInput';
@@ -199,27 +467,27 @@ function loadTask() {
       document.getElementById('checkBtn').disabled = !this.value;
     };
     contentDiv.appendChild(input);
-    
+
   } else if (task.type === 'stress') {
     const wordDiv = document.createElement('div');
     wordDiv.className = 'word';
-    
+
     for (let i = 0; i < task.content.length; i++) {
       const char = task.content[i];
       const span = document.createElement('span');
       span.textContent = char;
-      
+
       if ('аеёиоуыэюя'.includes(char.toLowerCase())) {
         span.className = 'vowel';
         span.dataset.index = i;
         span.onclick = () => selectVowel(span, i);
       }
-      
+
       wordDiv.appendChild(span);
     }
     contentDiv.appendChild(wordDiv);
   }
-  
+
   selectedOption = null;
   selectedVowelIndex = null;
   document.getElementById('checkBtn').disabled = true;
@@ -243,19 +511,19 @@ function selectVowel(span, index) {
 function checkAnswer() {
   const task = taskQueue[0];
   let isCorrect = false;
-  
+
   if (task.type === 'choice' || task.type === 'input') {
-    let userAnswer = task.type === 'input' 
-      ? document.getElementById('answerInput').value.trim() 
+    let userAnswer = task.type === 'input'
+      ? document.getElementById('answerInput').value.trim()
       : selectedOption;
     isCorrect = userAnswer.toLowerCase() === task.correct.toLowerCase();
   } else if (task.type === 'stress') {
     isCorrect = selectedVowelIndex === task.correct;
   }
-  
+
   const resultDiv = document.getElementById('resultMessage');
   resultDiv.className = isCorrect ? 'correct' : 'incorrect';
-  
+
   if (isCorrect) {
     streak++;
     if (streak > bestStreak) {
@@ -270,7 +538,7 @@ function checkAnswer() {
     taskQueue.push(failedTask);
     resultDiv.innerHTML = `✗ Ошибка! Страйк сброшен. Правильный ответ: ${task.type === 'stress' ? task.content.split('').map((c, i) => i === task.correct ? c.toUpperCase() : c).join('') : task.correct}`;
   }
-  
+
   document.getElementById('task-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.remove('hidden');
 }
