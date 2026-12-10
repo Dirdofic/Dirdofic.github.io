@@ -467,6 +467,7 @@ function loadTask() {
       document.getElementById('checkBtn').disabled = !this.value;
     };
     contentDiv.appendChild(input);
+    setTimeout(() => input.focus(), 0);
 
   } else if (task.type === 'stress') {
     const wordDiv = document.createElement('div');
@@ -513,7 +514,7 @@ function checkAnswer() {
   let isCorrect = false;
 
   if (task.type === 'choice' || task.type === 'input') {
-    let userAnswer = task.type === 'input'
+    const userAnswer = task.type === 'input'
       ? document.getElementById('answerInput').value.trim()
       : selectedOption;
     isCorrect = userAnswer.toLowerCase() === task.correct.toLowerCase();
@@ -521,8 +522,10 @@ function checkAnswer() {
     isCorrect = selectedVowelIndex === task.correct;
   }
 
-  const resultDiv = document.getElementById('resultMessage');
-  resultDiv.className = isCorrect ? 'correct' : 'incorrect';
+  // Показываем результат прямо в task-screen
+  const inlineResult = document.getElementById('inlineResult');
+  inlineResult.className = isCorrect ? 'correct' : 'incorrect';
+  inlineResult.classList.remove('hidden');
 
   if (isCorrect) {
     streak++;
@@ -531,22 +534,49 @@ function checkAnswer() {
       saveBestStreak(currentTopic, bestStreak);
     }
     taskQueue.shift();
-    resultDiv.innerHTML = `✓ Правильно! Страйк: ${streak} 🔥`;
+    inlineResult.innerHTML = `✓ Правильно! Страйк: ${streak} 🔥`;
   } else {
-    streak = 0; // Сброс серии при ошибке
+    streak = 0;
     const failedTask = taskQueue.shift();
     taskQueue.push(failedTask);
-    resultDiv.innerHTML = `✗ Ошибка! Страйк сброшен. Правильный ответ: ${task.type === 'stress' ? task.content.split('').map((c, i) => i === task.correct ? c.toUpperCase() : c).join('') : task.correct}`;
+    const correctDisplay = task.type === 'stress'
+      ? task.content.split('').map((c, i) => i === task.correct ? c.toUpperCase() : c).join('')
+      : task.correct;
+    inlineResult.innerHTML = `✗ Ошибка! Страйк сброшен. Правильный ответ: ${correctDisplay}`;
   }
 
-  document.getElementById('task-screen').classList.add('hidden');
-  document.getElementById('result-screen').classList.remove('hidden');
+  // Блокируем ввод и кнопку проверки
+  document.getElementById('checkBtn').classList.add('hidden');
+  document.getElementById('nextBtn').classList.remove('hidden');
+
+  const inp = document.getElementById('answerInput');
+  if (inp) {
+    inp.disabled = true; // НЕ readonly, чтобы не слетал фокус на iOS
+    inp.focus();         // возвращаем фокус
+  }
 }
 
 function nextTask() {
-  document.getElementById('result-screen').classList.add('hidden');
-  document.getElementById('task-screen').classList.remove('hidden');
+  document.getElementById('inlineResult').classList.add('hidden');
+  document.getElementById('nextBtn').classList.add('hidden');
+  document.getElementById('checkBtn').classList.remove('hidden');
   loadTask();
 }
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
 
+  // Если открыт экран результата - жмём "Дальше"
+  const nextBtn = document.getElementById('nextBtn');
+  if (!nextBtn.classList.contains('hidden')) {
+    nextTask();
+    return;
+  }
+
+  // Иначе проверяем ответ
+  const checkBtn = document.getElementById('checkBtn');
+  if (!checkBtn.disabled && !checkBtn.classList.contains('hidden')) {
+    checkAnswer();
+  }
+});
 initTopics();
