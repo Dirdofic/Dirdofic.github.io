@@ -290,7 +290,6 @@ const database = {
       { type: "input", question: "Вставьте пропущенную букву:", content: "д_р_жёр", correct: "ии" },
       { type: "input", question: "Вставьте пропущенную букву:", content: "д_спетч_р", correct: "ие" },
       { type: "input", question: "Вставьте пропущенную букву:", content: "д_станция", correct: "и" },
-      { type: "input", question: "Вставьте пропущенную букву:", content: "", correct: "" },
       { type: "input", question: "Вставьте пропущенную букву:", content: "д_сц_пл_нированный", correct: "иии" },
       { type: "input", question: "Вставьте пропущенную букву:", content: "ж_лание", correct: "е" },
       { type: "input", question: "Вставьте пропущенную букву:", content: "ж_раф", correct: "и" },
