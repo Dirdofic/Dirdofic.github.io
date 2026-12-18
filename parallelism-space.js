@@ -81,7 +81,15 @@ database.parallelism_space = {
     { type: "choice", question: "У тетраэдра сколько вершин?", content: "Количество", options: ["4", "6", "8"], correct: "4" },
     { type: "choice", question: "У параллелепипеда сколько вершин?", content: "Количество", options: ["8", "6", "4"], correct: "8" },
     { type: "choice", question: "У параллелепипеда сколько рёбер?", content: "Количество", options: ["12", "8", "6"], correct: "12" },
-    { type: "choice", question: "Сколько диагоналей у параллелепипеда?", content: "Соединяют противоположные вершины", options: ["4", "2", "6"], correct: "4" }
+    { type: "choice", question: "Сколько диагоналей у параллелепипеда?", content: "Соединяют противоположные вершины", options: ["4", "2", "6"], correct: "4" },
+    { type: "input", question: "Введи число граней тетраэдра:", content: "Количество граней", correct: "4" },
+    { type: "input", question: "Введи число рёбер тетраэдра:", content: "Количество рёбер", correct: "6" },
+    { type: "input", question: "Введи число вершин тетраэдра:", content: "Количество вершин", correct: "4" },
+    { type: "input", question: "Введи число граней параллелепипеда:", content: "Количество граней", correct: "6" },
+    { type: "input", question: "Введи число вершин параллелепипеда:", content: "Количество вершин", correct: "8" },
+    { type: "input", question: "Введи число рёбер параллелепипеда:", content: "Количество рёбер", correct: "12" },
+    { type: "input", question: "Введи число диагоналей параллелепипеда:", content: "Количество диагоналей", correct: "4" },
+    { type: "input", question: "Сколько аксиом стереометрии изучается в начале темы?", content: "Количество аксиом", correct: "3" }
   ]
 };
 
